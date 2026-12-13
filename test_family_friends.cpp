@@ -60,7 +60,8 @@ int main(int argc, char **argv)
     objectId = fixtureId;
     fixture[0x120 / sizeof(void *)] = fixture;
     const int expected[] = {88, 94, 96, 100};
-    for (int mode = Normal; mode <= Never; ++mode) {
+    if (strcmp(setting->choices[Forever], "Forever") != 0) return 11;
+    for (int mode = Normal; mode <= Forever; ++mode) {
         if (!api.SetOption(setting->mod, setting->key, mode)) return 4;
         score = 100;
         for (day = 1; day <= 6; ++day)

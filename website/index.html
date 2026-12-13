@@ -12,6 +12,16 @@ h2{font:bold 18px Arial,sans-serif;margin:16px 0 6px}
 hr{border:0;border-top:2px groove #fff}
 .screenshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
 .screenshots img{display:block;box-sizing:border-box;width:100%;height:auto;border:2px inset #fff}
+.screenshots figure{margin:0;min-width:0}
+.screenshots a{display:block;position:relative;overflow:hidden;border:2px inset #fff;cursor:zoom-in}
+.screenshots a img{border:0;position:absolute;width:var(--zoom);left:50%;top:50%;transform:translate(-50%,-50%)}
+.screenshots figcaption{margin:4px 0 6px}
+.selection{aspect-ratio:4/3;--zoom:160%}
+.merge{aspect-ratio:4/3;--zoom:240%}
+.settings{grid-template-columns:1fr}
+.panel{aspect-ratio:10/1;--zoom:100%}
+.screenshots .panel img{top:auto;bottom:0;transform:translateX(-50%)}
+.duration{aspect-ratio:5/2;--zoom:200%}
 a{color:#0000ee}
 a:visited{color:#551a8b}
 small{color:#333}
@@ -24,11 +34,38 @@ small{color:#333}
 <p>Free mods for The Sims 1.</p>
 <hr>
 
-<article data-mod="manage-households">
+<article id="family-friends" data-mod="family-friends">
+<h2>Family Friends v0.2</h2>
+<p class="mod-description">Keep family friends for longer between visits. In a household, open <strong>Options → Mod Settings</strong> and choose <strong>Normal</strong>, <strong>Twice as long</strong> (the default), <strong>3 times as long</strong> or <strong>Forever</strong>. Forever stops daily friendship loss. A fight can still cost you a friend.</p>
+<p><b><a href="downloads/family-friends-v0.2.zip" download>Download Family Friends</a></b></p>
+<p class="mod-installation">For The Sims Legacy Collection on Steam (Windows 1.10.7). Close the game. If you need <a href="https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip">SimsModLoader</a>, copy just winmm.dll from that ZIP beside Sims.exe. Extract the Family Friends ZIP there. It includes a larger version of SimReMods’ Mod Options button. If you already use Mod Options, back up its DLL before replacing it.</p>
+<div class="screenshots settings">
+<figure>
+<a class="panel" href="img/mod-settings.jpg"><img src="img/mod-settings.jpg" width="1280" height="800" alt="Gameplay options with the Mod Settings button on the right"></a>
+<figcaption>Open the three-dot Options panel and click Mod Settings.</figcaption>
+</figure>
+<figure>
+<a class="duration" href="img/family-friends.jpg"><img src="img/family-friends.jpg" width="1280" height="800" alt="Family Friends with Friendship duration set to Forever"></a>
+<figcaption>Choose a duration with the arrows, then click OK.</figcaption>
+</figure>
+</div>
+</article>
+<hr>
+<article id="manage-households" data-mod="manage-households">
 <h2>Manage Households v1.0</h2>
 <p class="mod-description">Move a new Sim into an occupied home from the neighborhood map. Select the family in the Family Bin, click the home and choose <strong>Yes</strong> to merge. The whole family moves in and the game saves the lot. The combined household can have up to eight Sims.</p>
 <p><b><a href="downloads/manage-households-v1.0.zip" download>Download Manage Households</a></b></p>
 <p class="mod-installation">For The Sims Legacy Collection on Steam (Windows 1.10.7). Close the game. If you need <a href="https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip">SimsModLoader</a>, copy winmm.dll from that ZIP beside Sims.exe. Extract the Manage Households ZIP there, keeping the mods folder. Start the game through Steam.</p>
+<div class="screenshots">
+<figure>
+<a class="selection" href="img/family-bin.jpg"><img src="img/family-bin.jpg" width="1280" height="800" alt="The Pleasant family selected in the Family Bin"></a>
+<figcaption>Select a family and click the move-in arrow.</figcaption>
+</figure>
+<figure>
+<a class="merge" href="img/merge-households.jpg"><img src="img/merge-households.jpg" width="1280" height="800" alt="Merge Households confirmation over the neighborhood map"></a>
+<figcaption>Click an occupied home to confirm the move.</figcaption>
+</figure>
+</div>
 </article>
 <hr>
 <article data-mod="servo-auto-clean">

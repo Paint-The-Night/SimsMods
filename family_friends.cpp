@@ -4,7 +4,7 @@
 #include "simsmod.h"
 
 namespace {
-enum Duration { Normal, Twice, Triple, Never };
+enum Duration { Normal, Twice, Triple, Forever };
 int duration = Twice;
 
 // VisitGenerator.iff, BHAV 4106, node 26: local 3 -= tuning 4096:4.
@@ -31,7 +31,7 @@ void changeDuration(const char *, const char *, int value, void *)
 
 int dailyDeduction(int points, unsigned day, int mode)
 {
-    if (mode == Never)
+    if (mode == Forever)
         return 0;
     const unsigned period = mode == Triple ? 3 : 2;
     // Carry fractional points over the lot's saved calendar. Two points over
@@ -81,12 +81,12 @@ extern "C" __declspec(dllexport) int __cdecl SimsMod_Init(const SimsLoaderApi *a
                      reinterpret_cast<void **>(&evaluate)))
         return 2;
 
-    static const char *const choices[] = {"Normal", "2x", "3x", "Never"};
+    static const char *const choices[] = {"Normal", "Twice as long", "3 times as long", "Forever"};
     SimsModOption option = {};
     option.mod = "Family Friends";
     option.key = "duration";
     option.label = "Friendship duration";
-    option.help = "2x or 3x lasts longer. Never stops daily loss. Social actions still count.";
+    option.help = "Forever stops daily friendship loss. A fight can still cost you a friend.";
     option.type = SIMSMOD_OPT_CHOICE;
     option.def = Twice;
     option.choices = choices;

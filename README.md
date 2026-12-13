@@ -8,26 +8,29 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 
 ## Family Friends
 
-In a household, open **Options → Mods → Family Friends → Friendship duration**. Use the arrows and click **OK** to save the choice for all neighborhoods. **Cancel** discards changes.
+In a household, open **Options → Mod Settings → Family Friends → Friendship duration**. Use the arrows and click **OK** to save the choice for all neighborhoods. **Cancel** discards changes.
 
 | Setting | Points lost over six Sim days from a score of 100 |
 | --- | ---: |
 | Normal | 12 |
-| 2x (default) | 6 |
-| 3x | 4 |
-| Never | 0 |
+| Twice as long (default) | 6 |
+| 3 times as long | 4 |
+| Forever | 0 |
 
-The game checks relationships in both directions. For each score at or above the game's friendship threshold, the plugin scales the daily deduction in the Visit Generator. At 3x the two-point deduction is spread across three days using the lot's saved day counter. Rounding can change the exact day a friendship ends. Never stops this passive loss. Social interactions can still change the relationship.
+The game checks relationships in both directions. For each score at or above the game's friendship threshold, the plugin scales the daily deduction in the Visit Generator. At 3x the two-point deduction is spread across three days using the lot's saved day counter. Rounding can change the exact day a friendship ends. **Forever** stops this passive loss. Social interactions can still change the relationship.
 
 ### Install Family Friends
 
-Close The Sims Legacy Collection (Windows, Steam 1.10.7). Install [SimsModLoader with Mod Options 1.4.8](https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip) in the folder containing Sims.exe. Keep an existing compatible loader. Put `family_friends_steam.dll` in the same `mods` folder as `mod_options_steam.dll`. To uninstall, close the game and remove only `family_friends_steam.dll`.
+Close The Sims Legacy Collection (Windows, Steam 1.10.7). If you need [SimsModLoader 1.4.8](https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip), copy only `winmm.dll` from that archive beside Sims.exe. Back up any existing `mods/mod_options_steam.dll` outside the game. Extract the Family Friends ZIP beside Sims.exe. It includes the friendship plugin and a customized build of [SimReMods’ Mod Options](https://github.com/SimReMods/SimsModLoader/tree/d384f1e8584cc912263a75cdcd715d1145e1d074/mods/mod_options) with a larger button and room for longer labels. Narrow panels use a compact button. Your existing duration choice carries over.
+
+To uninstall, close the game and remove `mods/family_friends_steam.dll`. Restore the previous Mod Options DLL if desired.
 
 ### Build and test Family Friends
 
-Set `$loader` to a checkout of [SimsModLoader](https://github.com/SimReMods/SimsModLoader) and use Zig 0.15.2 in PowerShell. The test runs the plugin's expression handler against a simulated relationship using the loader's real options implementation. Its second run checks the saved choice.
+Set `$loader` to a checkout of [SimsModLoader](https://github.com/SimReMods/SimsModLoader) at commit `d384f1e8584cc912263a75cdcd715d1145e1d074` and use Zig 0.15.2 in PowerShell. The test runs the plugin's expression handler against a simulated relationship using the loader's real options implementation. Its second run checks the saved choice.
 
 ```powershell
+python build_mod_settings.py "$loader"
 zig c++ -target x86-windows-gnu -O2 -shared -fno-exceptions -fno-rtti -I "$loader\include" family_friends.cpp -o family_friends_steam.dll
 $testDir = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path "$testDir\mods" -Force
