@@ -2,7 +2,7 @@
 
 Get the [downloads and installation instructions](https://thesimsmods.garyperrigo.com/).
 
-- [Manage Households](#manage-households) moves a family into an occupied home from the map.
+- [Manage Households](#manage-households) merges families from the map. The 1.1 preview also lets you move Sims out.
 - [Servo Auto-Clean](ServoAutoClean/) adds Auto Mode and Clean Once to Servo's dock.
 - [Family Friends](#family-friends) adjusts passive friendship loss during visits and between them.
 
@@ -49,6 +49,16 @@ try {
 ```
 
 ## Manage Households
+
+### Move out (1.1 preview)
+
+Back up your neighborhood first. With the Family Bin closed, hold **Shift** and click an occupied home on the neighborhood map. Choose **Yes** for each Sim who should leave and **No** for each Sim who should stay. Both groups need a human adult. Children and pets can go with an adult. Finish any vacation first.
+
+Review the names in **Confirm Move Out**. **No** cancels the entire move. **Yes** saves immediately. The original household keeps its home and funds. The departing Sims form a separate household in the Family Bin with the same family name and the game's starting funds. Place them in a new home or merge them into another one.
+
+Offline tests exercised the game’s family creation and membership routines with simulated dialogs and save results. Live map interaction and reloading both households still need verification. The website's 1.0 release only supports moving in.
+
+### Move in
 
 1. Start The Sims with the normal **Play** button in Steam.
 2. Create your Sim as a new family and return to the neighborhood map. Select the family in the Family Bin and click the occupied home they should join.

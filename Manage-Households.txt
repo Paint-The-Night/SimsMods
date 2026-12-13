@@ -1,6 +1,7 @@
-Manage Households v1.0 for The Sims Legacy Collection (Steam 1.10.7, Windows)
+Manage Households v1.1 preview for The Sims Legacy Collection (Steam 1.10.7, Windows)
 
-Close The Sims and back up your neighborhood before merging households.
+Close The Sims and back up your neighborhood before moving Sims.
+Move Out has passed offline tests. Live menus and save reloads are unverified.
 In Steam, choose Manage > Browse local files to find Sims.exe.
 
 If SimsModLoader is already installed, keep its winmm.dll. Otherwise copy
@@ -12,7 +13,16 @@ Start the game through Steam. Select a family from the Family Bin and click
 an occupied house. Yes moves the whole family in and saves the lot.
 Create a family of one to move just one Sim. The household limit is eight.
 
+Move Out
+With the Family Bin closed, hold Shift and click an occupied home.
+Choose Yes for each Sim who should leave and No for each Sim who should stay.
+Each group needs a human adult. Children and pets can go with an adult.
+Review the names. No at the final prompt cancels the whole move.
+Yes saves immediately. The original home and funds stay with the residents.
+Look for a separate household in the Family Bin with the same surname
+and the game's starting funds. Place them in a new home or merge them.
+
 To remove the plugin, close the game and delete mods\neighborhood_move_in_steam.dll.
-Previously merged families stay together.
+Removing the plugin leaves saved moves in place.
 
 https://github.com/Paint-The-Night/SimsMods

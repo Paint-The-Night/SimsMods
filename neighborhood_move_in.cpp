@@ -3,6 +3,7 @@
 #include <string.h>
 #include "simsmod.h"
 #include "move_in_payload.h"
+#include "move_out.h"
 
 extern "C" __declspec(dllexport) const unsigned SimsMod_Games = SIMSMOD_GAME_LEGACY;
 
@@ -60,5 +61,6 @@ extern "C" __declspec(dllexport) int __cdecl SimsMod_Init(const SimsLoaderApi *a
     }
 
     api->Log("[neighborhood_move_in] enabled Family Bin move-in.");
+    move_out::install(api);
     return 0;
 }
