@@ -4,20 +4,22 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 
 - [Manage Households](#manage-households) moves a family into an occupied home from the map.
 - [Servo Auto-Clean](ServoAutoClean/) adds Auto Mode and Clean Once to Servo's dock.
-- [Family Friends](#family-friends) lets you change the daily loss of friendship points in the game.
+- [Family Friends](#family-friends) adjusts passive friendship loss during visits and between them.
 
 ## Family Friends
 
 In a household, open **Options → Mod Settings → Family Friends → Friendship duration**. Use the arrows and click **OK** to save the choice for all neighborhoods. **Cancel** discards changes.
 
-| Setting | Points lost over six Sim days from a score of 100 |
-| --- | ---: |
-| Normal | 12 |
-| Twice as long (default) | 6 |
-| 3 times as long | 4 |
-| Forever | 0 |
+Version 0.3 fixes a bug in 0.2 that let new friends lose points during a visit, sometimes dropping them below the friend threshold immediately after they became friends. To update from 0.2, close the game and replace only `mods/family_friends_steam.dll`. The setting carries over. The fix applies to future checks. Already lost friendships still need to be rebuilt.
 
-The game checks relationships in both directions. For each score at or above the game's friendship threshold, the plugin scales the daily deduction in the Visit Generator. At 3x the two-point deduction is spread across three days using the lot's saved day counter. Rounding can change the exact day a friendship ends. **Forever** stops this passive loss. Social interactions can still change the relationship.
+| Setting | Loss after six daily deductions | Loss after twelve shared-lot deductions |
+| --- | ---: | ---: |
+| Normal | 12 | 24 |
+| Twice as long (default) | 6 | 12 |
+| 3 times as long | 4 | 8 |
+| Forever | 0 | 0 |
+
+These examples start at 100 and measure each deduction separately. The game checks both directions of a friendship. For each score at or above the game's friendship threshold, the plugin scales the daily deduction in VisitGenerator and the two-hour short-term deduction in HDLTR when Sims share a lot and the short-term score exceeds the long-term score. Long-term gains continue. With **3 times as long**, the game spreads two points over three checks, so rounding can change the exact day a friendship ends. **Forever** stops both passive deductions. Social interactions can still change the relationship.
 
 ### Install Family Friends
 

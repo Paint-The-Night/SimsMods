@@ -11,6 +11,10 @@ int duration = Twice;
 // The game applies this once per day in each direction of the relationship.
 constexpr unsigned char dailyLoss[] = {3, 0, 4, 0, 0, 4, 25, 26};
 constexpr uint32_t visitGenerator = 0xe25246d2;
+// HDLTR.iff, BHAV 4106, node 14: local 1 += tuning 4096:1 (-2).
+// The separate long-term gain at node 10 should still run.
+constexpr unsigned char sharedLotLoss[] = {1, 0, 1, 0, 0, 3, 25, 26};
+constexpr uint32_t sharedLotController = 0x94ccd331;
 constexpr OrigSig expressionSite = {
     0x216e30, 16,
     {0x55, 0x8b, 0xec, 0x83, 0xe4, 0xf8, 0x83, 0xec,
@@ -29,38 +33,45 @@ void changeDuration(const char *, const char *, int value, void *)
     duration = value;
 }
 
-int dailyDeduction(int points, unsigned day, int mode)
+int scaledDeduction(int points, unsigned interval, int mode)
 {
     if (mode == Forever)
         return 0;
     const unsigned period = mode == Triple ? 3 : 2;
-    // Carry fractional points over the lot's saved calendar. Two points over
-    // three days becomes 0, 1, 1. Both directions use the same day.
-    const unsigned phase = (day + period - 1) % period;
+    // Each direction uses the same clock. Stock losses of 2 become 0, 1, 1
+    // across three intervals, including after reloading a lot.
+    const unsigned phase = interval % period;
     return ((phase + 1) * points) / period - (phase * points) / period;
 }
 
 int __fastcall evaluateFriendship(void *object, void *, const unsigned char *operands)
 {
-    if (duration == Normal || memcmp(operands, dailyLoss, sizeof(dailyLoss)) != 0)
+    if (duration == Normal)
+        return evaluate(object, operands);
+    const bool onLot = memcmp(operands, sharedLotLoss, sizeof(sharedLotLoss)) == 0;
+    if (!onLot && memcmp(operands, dailyLoss, sizeof(dailyLoss)) != 0)
         return evaluate(object, operands);
 
     auto selector = *reinterpret_cast<void **>(static_cast<unsigned char *>(object) + 0x120);
-    if (!selector || objectId(selector) != visitGenerator)
+    if (!selector || objectId(selector) != (onLot ? sharedLotController : visitGenerator))
         return evaluate(object, operands);
 
-    const short score = readValue(object, 25, 3, false);
+    const short score = readValue(object, 25, operands[0], false);
     const short threshold = readValue(object, 26, 0x4100, false);
     if (score < threshold)
         return evaluate(object, operands);
 
-    const short loss = readValue(object, 26, 4, false);
+    const int tuning = readValue(object, 26, operands[2], false);
+    const int loss = onLot ? -tuning : tuning;
     if (loss <= 0)
         return evaluate(object, operands);
-    const uint16_t day = readValue(object, 6, 28, false);
-    const int points = dailyDeduction(loss, day, duration);
-    // Substitute a literal only for this evaluation. The shared tree stays intact.
-    unsigned char adjusted[] = {3, 0, static_cast<unsigned char>(points),
+    // HDLTR runs every two hours. Twelve intervals per day divide evenly
+    // by both supported multipliers, so the phase wraps cleanly at midnight.
+    const unsigned interval = onLot ? readValue(object, 6, 0, false) / 2
+                                    : uint16_t(readValue(object, 6, 28, false) - 1);
+    const int points = scaledDeduction(loss, interval, duration);
+    // Both paths can subtract the scaled literal from their own STR local.
+    unsigned char adjusted[] = {operands[0], 0, static_cast<unsigned char>(points),
                                 static_cast<unsigned char>(points >> 8), 0, 4, 25, 7};
     return evaluate(object, adjusted);
 }
@@ -86,7 +97,7 @@ extern "C" __declspec(dllexport) int __cdecl SimsMod_Init(const SimsLoaderApi *a
     option.mod = "Family Friends";
     option.key = "duration";
     option.label = "Friendship duration";
-    option.help = "Forever stops daily friendship loss. A fight can still cost you a friend.";
+    option.help = "Forever stops passive loss during visits and apart. Fights still count.";
     option.type = SIMSMOD_OPT_CHOICE;
     option.def = Twice;
     option.choices = choices;
