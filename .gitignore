@@ -1,0 +1,6 @@
+__pycache__/
+*.pdb
+*.lib
+*.dll
+*.iff
+dist/
