@@ -4,6 +4,44 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 
 - [Manage Households](#manage-households) moves a family into an occupied home from the map.
 - [Servo Auto-Clean](ServoAutoClean/) adds Auto Mode and Clean Once to Servo's dock.
+- [Family Friends](#family-friends) lets you change the daily loss of friendship points in the game.
+
+## Family Friends
+
+In a household, open **Options → Mods → Family Friends → Friendship duration**. Use the arrows and click **OK** to save the choice for all neighborhoods. **Cancel** discards changes.
+
+| Setting | Points lost over six Sim days from a score of 100 |
+| --- | ---: |
+| Normal | 12 |
+| 2x (default) | 6 |
+| 3x | 4 |
+| Never | 0 |
+
+The game checks relationships in both directions. For each score at or above the game's friendship threshold, the plugin scales the daily deduction in the Visit Generator. At 3x the two-point deduction is spread across three days using the lot's saved day counter. Rounding can change the exact day a friendship ends. Never stops this passive loss. Social interactions can still change the relationship.
+
+### Install Family Friends
+
+Close The Sims Legacy Collection (Windows, Steam 1.10.7). Install [SimsModLoader with Mod Options 1.4.8](https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip) in the folder containing Sims.exe. Keep an existing compatible loader. Put `family_friends_steam.dll` in the same `mods` folder as `mod_options_steam.dll`. To uninstall, close the game and remove only `family_friends_steam.dll`.
+
+### Build and test Family Friends
+
+Set `$loader` to a checkout of [SimsModLoader](https://github.com/SimReMods/SimsModLoader) and use Zig 0.15.2 in PowerShell. The test runs the plugin's expression handler against a simulated relationship using the loader's real options implementation. Its second run checks the saved choice.
+
+```powershell
+zig c++ -target x86-windows-gnu -O2 -shared -fno-exceptions -fno-rtti -I "$loader\include" family_friends.cpp -o family_friends_steam.dll
+$testDir = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path "$testDir\mods" -Force
+zig c++ -target x86-windows-gnu -O2 -I "$loader\include" -I "$loader\modloader" test_family_friends.cpp "$loader\modloader\options.cpp" -o "$testDir\test.exe"
+Push-Location $testDir
+try {
+    .\test.exe 1
+    if ($LASTEXITCODE) { throw "Default setting test failed" }
+    .\test.exe 3
+    if ($LASTEXITCODE) { throw "Saved setting test failed" }
+} finally {
+    Pop-Location
+}
+```
 
 ## Manage Households
 
