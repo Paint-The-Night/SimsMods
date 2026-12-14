@@ -27,15 +27,29 @@ nav{display:flex;flex-wrap:wrap;gap:4px 16px}
 <p><a href="./">← Back to downloads</a></p>
 <h2>Installation &amp; technical details</h2>
 <nav aria-label="Installation guides">
+<a href="#work-week">Work Week</a>
 <a href="#family-friends">Family Friends</a>
 <a href="#manage-households">Manage Households</a>
 <a href="#servo-auto-clean">Servo Auto-Clean</a>
 </nav>
+<section id="work-week">
+<h2>Work Week v0.3 preview</h2>
+<p>For The Sims Legacy Collection on Steam for Windows, version 1.10.7.</p>
+<ol>
+<li>Close the game, back up your neighborhood and <a href="#loader">set up SimsModLoader</a>.</li>
+<li>Extract the <a href="downloads/work-week-v0.3-preview.zip" download>Work Week ZIP</a> into the folder containing <code>Sims.exe</code>. Check that <code>mods/work_week_steam.dll</code> is in place.</li>
+<li>Launch through Steam, select an employed adult and open the <strong>Job panel</strong>. Look for the weekday row under the job title or, for longer titles, below the performance rating.</li>
+</ol>
+<p>Each lot tracks its own week starting on Monday. Overnight shifts count toward the day they start. On days off, Sims skip the carpool and get no absence penalty. Pay per shift stays the same, so fewer shifts mean less weekly income. School and services keep their usual schedules.</p>
+<p>This preview covers 20 adult careers. We tested the Goth household in-game and all 200 career ranks offline. Other mods that change carpools or add holidays may conflict.</p>
+<p><strong>To uninstall</strong>, close the game and remove <code>work_week_steam.dll</code> from <code>mods</code>.</p>
+<a href="./#work-week">Work Week screenshots</a>
+</section>
 <section id="family-friends">
 <h2>Family Friends v0.3</h2>
 <p>For The Sims Legacy Collection on Steam for Windows, version 1.10.7.</p>
 <ol>
-<li>Close the game and <a href="#loader">set up SimsModLoader</a> once for both Steam mods.</li>
+<li>Close the game and <a href="#loader">set up SimsModLoader</a>.</li>
 <li>Extract the <a href="downloads/family-friends-v0.3.zip" download>Family Friends ZIP</a> into the folder containing <code>Sims.exe</code>. Keep the <code>mods</code> folder. If Windows asks to overwrite a file, back it up outside the game folder first.</li>
 <li>Open a household and go to <strong>Options → Mod Settings → Family Friends</strong>. Choose a friendship duration and click <strong>OK</strong>.</li>
 </ol>
@@ -67,13 +81,13 @@ nav{display:flex;flex-wrap:wrap;gap:4px 16px}
 </section>
 <section id="loader">
 <h2>SimsModLoader setup</h2>
-<p>Family Friends and Manage Households share one loader. You only need to do this once.</p>
+<p>Work Week, Family Friends and Manage Households share one loader. You only need to do this once.</p>
 <ol>
 <li>In your Steam library, right-click The Sims Legacy Collection and choose <strong>Manage → Browse local files</strong>. Find <code>Sims.exe</code>.</li>
 <li>Download <a href="https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip">SimsModLoader 1.4.8 from SimReMods</a>. Copy only <code>winmm.dll</code> from the ZIP into the folder containing <code>Sims.exe</code>. Keep any working SimsModLoader installation in place.</li>
 </ol>
 <p>If a mod doesn’t appear, check <code>mod.log</code> in the game folder after startup. The plugin files belong directly inside <code>mods</code>.</p>
-<nav aria-label="Continue installation"><a href="#family-friends">Continue with Family Friends</a><a href="#manage-households">Continue with Manage Households</a></nav>
+<nav aria-label="Continue installation"><a href="#work-week">Continue with Work Week</a><a href="#family-friends">Continue with Family Friends</a><a href="#manage-households">Continue with Manage Households</a></nav>
 </section>
 <footer><a href="./">Back to downloads</a> &nbsp; <a href="https://github.com/Paint-The-Night/SimsMods">Source code on GitHub</a></footer>
 </main>
