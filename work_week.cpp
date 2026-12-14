@@ -87,12 +87,71 @@ struct Text {
     ~Text() { method<void>(0x2d5fe0,reinterpret_cast<Ptr>(this)); }
 };
 using Caption = void (__thiscall *)(Ptr,void *);
+using MouseDown = bool (__thiscall *)(Ptr,int,int,unsigned);
+MouseDown originalMouse;
+
+int selectedIndex() {
+    return reinterpret_cast<int (__cdecl *)()>(base+0x3bba0)();
+}
+int selectedMask(int index) {
+    auto data=index<0 ? nullptr : reinterpret_cast<Ptr (__cdecl *)(int)>(base+0x3a480)(index);
+    return data ? week::mask(get<short>(data,0x70),get<short>(data,0x72)) : 0;
+}
+
+// Use the time text rectangle that cWinViewControl paints, in panel
+// coordinates. Allow a little padding without reaching the speed buttons.
+bool __fastcall clockClick(Ptr panel,void *,int x,int y,unsigned flags) {
+    auto rect=reinterpret_cast<Ptr>(base+0x6665dc);
+    if (!enabled || x<get<int>(rect,0)-6 || x>=get<int>(rect,8)+6 ||
+        y<get<int>(rect,4)-2 || y>=get<int>(rect,12)+5)
+        return originalMouse(panel,x,y,flags);
+    auto sim=simulator();
+    auto dialogs=get<Ptr>(reinterpret_cast<Ptr>(base),0x663570);
+    if (!sim || !dialogs) return originalMouse(panel,x,y,flags);
+    static const char *full[]={"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"};
+    int day=week::today(get<uint16_t>(sim,0x48));
+    int work=selectedMask(selectedIndex());
+    char message[128]="Today is ";
+    strcat(message,full[day]);
+    strcat(message,".");
+    if (work) {
+        bool due=week::scheduled(work,day);
+        strcat(message,due ? "\nWork today. Next day off is " : "\nDay off. Next shift starts on ");
+        for(int i=1;i<=7;++i) {
+            int next=(day+i)%7;
+            if (week::scheduled(work,next)!=due) {
+                strcat(message,full[next]);
+                break;
+            }
+        }
+        strcat(message,".");
+    }
+    method<int>(0x572d0,dialogs,message,"Work Week",0,0);
+    return true;
+}
+using JobHelp = void (__thiscall *)(Ptr,int);
+JobHelp stockHelp;
+char schedule[160];
+int scheduleOwner=-1;
+
+// The job panel has its own click-to-open help card. Its salary row
+// consumes pointer events before a standard tooltip can appear.
+void __fastcall jobHelp(Ptr panel,void *,int row) {
+    stockHelp(panel,row);
+    if (!enabled || row!=1 || !schedule[0] ||
+        reinterpret_cast<int (__cdecl *)()>(base+0x3bba0)()!=scheduleOwner) return;
+    auto card=get<Ptr>(panel,0x194);
+    if (!card) return;
+    method<void>(0x8fec0,card,"Work Week");
+    method<void>(0x8fd70,card,schedule);
+}
 void __fastcall salary(Ptr label,void *,void *amount) {
     auto set=get<Caption>(get<Ptr>(label,0),0x9c);
-    int index=reinterpret_cast<int (__cdecl *)()>(base+0x3bba0)();
-    auto data=index<0 ? nullptr : reinterpret_cast<Ptr (__cdecl *)(int)>(base+0x3a480)(index);
+    int index=selectedIndex();
     auto sim=simulator();
-    int work=data ? week::mask(get<short>(data,0x70),get<short>(data,0x72)) : 0;
+    int work=selectedMask(index);
+    schedule[0]=0;
+    scheduleOwner=index;
     if (!enabled || !work || !sim || get<unsigned>(amount,16)>28) {
         Text empty("");
         method<void>(0x2def20,label,&empty);
@@ -118,7 +177,8 @@ void __fastcall salary(Ptr label,void *,void *amount) {
     }
     strcat(tip,"\nPay per shift: ");
     strcat(tip,pay);
-    Text caption(line),hint(tip);
+    strcpy(schedule,tip);
+    Text caption(line),hint("Click for work days and pay per shift");
     set(label,&caption);
     method<void>(0x2def20,label,&hint);
 }
@@ -133,11 +193,22 @@ extern "C" __declspec(dllexport) int __cdecl SimsMod_Init(const SimsLoaderApi *a
     const unsigned char expected[]={0xff,0x90,0x9c,0,0,0};
     if (memcmp(site,expected,6)) return 2;
     if (!api->Detour("Work Week",&entry,(void *)dispatch,(void **)&stock)) return 3;
+    static const OrigSig help={0xdea70,5,{0x55,0x8b,0xec,0x6a,0xff},0};
+    if (!api->Detour("Work Week salary help",&help,(void *)jobHelp,(void **)&stockHelp)) {
+        api->Log("[work_week] Incompatible job panel, schedules disabled.");
+        return 0;
+    }
     unsigned char patch[]={0xe8,0,0,0,0,0x90};
     uint32_t distance=reinterpret_cast<uintptr_t>(salary)-reinterpret_cast<uintptr_t>(site+5);
     memcpy(patch+1,&distance,4);
     // Keep the dispatcher inert if another plugin owns the salary label.
     enabled=api->WriteCode(site,patch,6);
+    auto mouseSlot=reinterpret_cast<Ptr>(base+0x58c6dc+55*4);
+    originalMouse=get<MouseDown>(mouseSlot,0);
+    auto handler=&clockClick;
+    if (enabled && reinterpret_cast<uintptr_t>(originalMouse)==base+0xf8a00 &&
+        api->WriteCode(mouseSlot,&handler,sizeof(handler)))
+        api->Log("[work_week] Clock click enabled.");
     api->Log(enabled ? "[work_week] Job schedules enabled." : "[work_week] Job panel unavailable, schedules disabled.");
     return 0;
 }

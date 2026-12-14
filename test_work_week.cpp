@@ -15,7 +15,7 @@ int main() {
             }
             ++ranks;
             int shifts = 0;
-            for (int day = 1; day <= 7; ++day) {
+            for (int day = 0; day < 7; ++day) {
                 bool due = scheduled(work,today(day));
                 shifts += due;
                 assert(due == scheduled(work,today(day + 7)));
@@ -36,6 +36,6 @@ int main() {
     assert(mask(1,9)==days(1234));
     assert(mask(5,3)==days(13467));
     assert(!scheduled(mask(1,4),5) && scheduled(mask(5,3),5));
-    assert(today(1)==0 && today(7)==6 && today(8)==0);
+    assert(today(0)==0 && today(1)==1 && today(6)==6 && today(7)==0);
     puts("200 ranks, 7 weekdays, 24 start hours and midnight boundaries passed.");
 }

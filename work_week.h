@@ -38,7 +38,7 @@ inline int mask(int job, int rank) {
     return unsigned(job) < sizeof(calendar)/sizeof(calendar[0]) && unsigned(rank) < 10
         ? calendar[job][rank] : 0;
 }
-inline int today(uint16_t day) { return day ? (day - 1) % 7 : 0; }
+inline int today(uint16_t day) { return day % 7; }
 inline bool scheduled(int work, int weekday) { return (work & (1 << weekday)) != 0; }
 
 // The portal compares the current hour with the shift's start minus two

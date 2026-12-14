@@ -9,7 +9,7 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 
 ## Work Week
 
-Preview for The Sims Legacy Collection on Steam for Windows, version 1.10.7. Open the selected Sim’s job panel. The pay line shows the weekday and pay or **Off**. Hover there for the weekly schedule and pay per shift.
+Preview for The Sims Legacy Collection on Steam for Windows, version 1.10.7. Click the **clock** above the speed buttons to see the weekday. For employed Sims it also shows the next day off or next scheduled shift. In the job panel, click the **pay line** to see the weekly schedule and pay per shift. The pay line shows **Off** on rest days.
 
 Each lot follows its saved day counter. Day 1 is Monday. A shift belongs to the day it starts, even when the car arrives the night before. Promotions use the new rank’s schedule. Scheduled days off skip reminders, pickup, boarding and missed-work checks. The game still handles actual absences. Pay per shift stays the same, so fewer shifts mean less weekly income. School, services and other activities keep their usual schedules.
 
@@ -27,7 +27,7 @@ zig c++ -target x86-windows-gnu -O2 -fno-exceptions -fno-rtti test_work_week.cpp
 & "$env:TEMP\test-work-week.exe"
 ```
 
-The calendar test covers every rank and every shift start hour. The preview also passed offline checks against the game’s expression dispatcher with simulated residents and UI controls. Live play and visual layout still need verification. Other mods that change carpool logic or add holidays may conflict.
+The calendar test covers every rank and every shift start hour. The preview also passed offline checks against the game’s expression dispatcher with simulated residents and UI controls. In-game testing with the Goth household confirmed the clock and pay dialogs, a Monday carpool, a schedule change after promotion and the switch from Monday to Tuesday at midnight. Other careers have only been tested offline. Other mods that change carpool logic or add holidays may conflict.
 
 ## Family Friends
 
