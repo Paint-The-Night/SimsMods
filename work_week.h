@@ -41,6 +41,18 @@ inline int mask(int job, int rank) {
 inline int today(uint16_t day) { return day % 7; }
 inline bool scheduled(int work, int weekday) { return (work & (1 << weekday)) != 0; }
 
+// Offsets from the Cooking skill bar in the game's logical pixels.
+// The bottom line belongs to the promotion requirements at every rank.
+struct Strip { int left, pitch; };
+constexpr Strip strip(unsigned titleLength, int availableRight) {
+    if (titleLength <= 14) return {-151,12};
+    // Leave six pixels after the 40-pixel bar. On narrow layouts the
+    // clickable salary still gives the full schedule.
+    if (availableRight >= 46+6*12+7) return {46,12};
+    if (availableRight >= 46+6*9+7) return {46,9};
+    return {0,0};
+}
+
 // The portal compares the current hour with the shift's start minus two
 // (warning), minus one (pickup), or plus one (attendance).
 inline int shiftDay(int day, int hour, int untilStart) {

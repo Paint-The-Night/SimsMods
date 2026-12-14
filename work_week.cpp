@@ -104,7 +104,7 @@ struct Vertex { float x,y,z; unsigned color; };
 struct VertexBuffer { unsigned buffer[2],first,count; Vertex *vertices; unsigned reserved; };
 using Paint = bool (__thiscall *)(Ptr,Ptr);
 Paint originalPaint;
-void drawWeek(int x,int y,int work,int day) {
+void drawWeek(int x,int y,int work,int day,int pitch) {
     // Seven pixel capitals, top to bottom. Bit 6 is the left edge.
     static constexpr unsigned char glyphs[7][7]={
         {65,99,85,73,65,65,65}, {127,8,8,8,8,8,8},
@@ -131,11 +131,11 @@ void drawWeek(int x,int y,int work,int day) {
                 if (!(bits & (64>>j))) { ++j; continue; }
                 int start=j++;
                 while (j<7 && (bits & (64>>j))) ++j;
-                stroke(i*12+start,i*12+j,row,color);
+                stroke(i*pitch+start,i*pitch+j,row,color);
             }
         }
     }
-    for (int i=0;i<4;++i) stroke(day*12+3-i,day*12+4+i,8+i,0xff60dbff);
+    for (int i=0;i<4;++i) stroke(day*pitch+3-i,day*pitch+4+i,8+i,0xff60dbff);
 
     auto device=reinterpret_cast<Ptr (__cdecl *)()>(base+0x2d8050)();
     if (!device) return;
@@ -162,14 +162,14 @@ bool __fastcall jobPaint(Ptr panel,void *,Ptr context) {
     auto sim=simulator();
     if (sim && work) {
         auto bar=reinterpret_cast<Ptr>(base+0x6507e8);
-        // Longer captions can wrap onto the second line. Reserve that
-        // line and use the gap under the performance rating instead.
         auto buttons=get<Ptr>(panel,0x13c);
         auto title=buttons ? get<Ptr>(buttons,0) : nullptr;
-        bool longTitle=!title || get<unsigned>(title,0x50+16)>13;
-        drawWeek(get<int>(panel,0x1c)+get<int>(bar,0)-151,
-                 get<int>(panel,0x20)+get<int>(bar,4)+(longTitle ? 78 : 33),
-                 work,week::today(get<uint16_t>(sim,0x48)));
+        int x=get<int>(panel,0x1c)+get<int>(bar,0);
+        auto row=week::strip(title ? get<unsigned>(title,0x50+16) : 15,
+                             get<int>(panel,0x24)-x);
+        if (row.pitch)
+            drawWeek(x+row.left,get<int>(panel,0x20)+get<int>(bar,4)+33,
+                     work,week::today(get<uint16_t>(sim,0x48)),row.pitch);
     }
     return result;
 }

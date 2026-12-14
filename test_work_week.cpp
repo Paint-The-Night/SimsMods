@@ -4,6 +4,13 @@
 
 int main() {
     using namespace week;
+    static_assert(strip(sizeof("Senior Manager")-1,110).left==-151);
+    static_assert(strip(sizeof("Chief of Hospital Staff")-1,125).left>40);
+    for (int width=0;width<=300;++width) {
+        auto s=strip(25,width);
+        if (s.pitch) assert(s.left>40 && s.left+6*s.pitch+7<=width);
+        else assert(width<107);
+    }
     int ranks = 0;
     for (int job = -1; job <= 22; ++job) {
         assert(!mask(job,-1) && !mask(job,10));
