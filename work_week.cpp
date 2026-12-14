@@ -98,6 +98,82 @@ int selectedMask(int index) {
     return data ? week::mask(get<short>(data,0x70),get<short>(data,0x72)) : 0;
 }
 
+// cWinSubpanelJob paints skill bars with this same canvas. Batch the
+// entire week into a single triangle list in logical panel coordinates.
+struct Vertex { float x,y,z; unsigned color; };
+struct VertexBuffer { unsigned buffer[2],first,count; Vertex *vertices; unsigned reserved; };
+using Paint = bool (__thiscall *)(Ptr,Ptr);
+Paint originalPaint;
+void drawWeek(int x,int y,int work,int day) {
+    // Seven pixel capitals, top to bottom. Bit 6 is the left edge.
+    static constexpr unsigned char glyphs[7][7]={
+        {65,99,85,73,65,65,65}, {127,8,8,8,8,8,8},
+        {65,65,65,73,85,99,65}, {127,8,8,8,8,8,8},
+        {63,32,32,62,32,32,32}, {30,33,32,30,1,33,30},
+        {30,33,32,30,1,33,30}
+    };
+    Vertex batch[6*(7*7*4+4)];
+    unsigned n=0;
+    auto stroke=[&](int left,int right,int row,unsigned color){
+        float l=x+left,r=x+right,t=y+row,b=t+1;
+        batch[n++]={l,t,0,color};
+        batch[n++]={r,t,0,color};
+        batch[n++]={r,b,0,color};
+        batch[n++]={r,b,0,color};
+        batch[n++]={l,b,0,color};
+        batch[n++]={l,t,0,color};
+    };
+    for (int i=0;i<7;++i) {
+        unsigned color=week::scheduled(work,i) ? 0xffffeb45 : 0xffa47a69; // ABGR
+        for (int row=0;row<7;++row) {
+            int bits=glyphs[i][row];
+            for (int j=0;j<7;) {
+                if (!(bits & (64>>j))) { ++j; continue; }
+                int start=j++;
+                while (j<7 && (bits & (64>>j))) ++j;
+                stroke(i*12+start,i*12+j,row,color);
+            }
+        }
+    }
+    for (int i=0;i<4;++i) stroke(day*12+3-i,day*12+4+i,8+i,0xff60dbff);
+
+    auto device=reinterpret_cast<Ptr (__cdecl *)()>(base+0x2d8050)();
+    if (!device) return;
+    Ptr pass=method<Ptr>(0x3376b0,device);
+    if (!pass || !get<Ptr>(pass,8)) return;
+    auto pipeline=get<Ptr>(pass,12);
+    if (!pipeline) return;
+    VertexBuffer lines{};
+    method<void>(0xca7c0,reinterpret_cast<Ptr>(&pass),&lines,n);
+    if (!lines.vertices || lines.count!=n) return;
+    memcpy(lines.vertices,batch,n*sizeof(Vertex));
+    Ptr state=pass+0xa0;
+    method<void>(0x336090,state,get<unsigned>(pipeline,0),get<unsigned>(pipeline,4),
+                 get<unsigned>(pipeline,8),get<unsigned>(pipeline,12));
+    method<void>(0x336270,state,lines.buffer[0],lines.buffer[1]);
+    method<void>(0x336380,state,pass+16,64,1);
+    reinterpret_cast<void (__cdecl *)(unsigned,unsigned,unsigned,unsigned)>(base+0x3388b0)(
+        get<unsigned>(state,0),get<unsigned>(state,4),lines.first,lines.count);
+}
+bool __fastcall jobPaint(Ptr panel,void *,Ptr context) {
+    bool result=originalPaint(panel,context);
+    if (!enabled || !result) return result;
+    int work=selectedMask(selectedIndex());
+    auto sim=simulator();
+    if (sim && work) {
+        auto bar=reinterpret_cast<Ptr>(base+0x6507e8);
+        // Longer captions can wrap onto the second line. Reserve that
+        // line and use the gap under the performance rating instead.
+        auto buttons=get<Ptr>(panel,0x13c);
+        auto title=buttons ? get<Ptr>(buttons,0) : nullptr;
+        bool longTitle=!title || get<unsigned>(title,0x50+16)>13;
+        drawWeek(get<int>(panel,0x1c)+get<int>(bar,0)-151,
+                 get<int>(panel,0x20)+get<int>(bar,4)+(longTitle ? 78 : 33),
+                 work,week::today(get<uint16_t>(sim,0x48)));
+    }
+    return result;
+}
+
 // Use the time text rectangle that cWinViewControl paints, in panel
 // coordinates. Allow a little padding without reaching the speed buttons.
 bool __fastcall clockClick(Ptr panel,void *,int x,int y,unsigned flags) {
@@ -203,6 +279,12 @@ extern "C" __declspec(dllexport) int __cdecl SimsMod_Init(const SimsLoaderApi *a
     memcpy(patch+1,&distance,4);
     // Keep the dispatcher inert if another plugin owns the salary label.
     enabled=api->WriteCode(site,patch,6);
+    auto paintSlot=reinterpret_cast<Ptr>(base+0x58acbc+87*4);
+    originalPaint=get<Paint>(paintSlot,0);
+    auto paint=&jobPaint;
+    if (enabled && reinterpret_cast<uintptr_t>(originalPaint)==base+0xdf680 &&
+        api->WriteCode(paintSlot,&paint,sizeof(paint)))
+        api->Log("[work_week] Weekday strip enabled.");
     auto mouseSlot=reinterpret_cast<Ptr>(base+0x58c6dc+55*4);
     originalMouse=get<MouseDown>(mouseSlot,0);
     auto handler=&clockClick;

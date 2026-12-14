@@ -9,7 +9,7 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 
 ## Work Week
 
-Preview for The Sims Legacy Collection on Steam for Windows, version 1.10.7. Click the **clock** above the speed buttons to see the weekday. For employed Sims it also shows the next day off or next scheduled shift. In the job panel, click the **pay line** to see the weekly schedule and pay per shift. The pay line shows **Off** on rest days.
+Preview for The Sims Legacy Collection on Steam for Windows, version 1.10.7. Open the **Job panel** to see **M T W T F S S**. Turquoise letters show workdays, muted blue letters show days off and a gold triangle marks today. The row sits below the job title or below performance for longer titles. Click the **clock** above the speed buttons to see the weekday. For employed Sims it also shows the next day off or next scheduled shift. In the job panel, click the **pay line** to see the weekly schedule and pay per shift. The pay line shows **Off** on rest days.
 
 Each lot follows its saved day counter. Day 1 is Monday. A shift belongs to the day it starts, even when the car arrives the night before. Promotions use the new rank’s schedule. Scheduled days off skip reminders, pickup, boarding and missed-work checks. The game still handles actual absences. Pay per shift stays the same, so fewer shifts mean less weekly income. School, services and other activities keep their usual schedules.
 
