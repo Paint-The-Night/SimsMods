@@ -5,6 +5,29 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 - [Manage Households](#manage-households) merges families from the map. The 1.1 preview also lets you move Sims out.
 - [Servo Auto-Clean](ServoAutoClean/) adds Auto Mode and Clean Once to Servo's dock.
 - [Family Friends](#family-friends) adjusts passive friendship loss during visits and between them.
+- [Work Week](#work-week) gives each career and rank its own days off.
+
+## Work Week
+
+Preview for The Sims Legacy Collection on Steam for Windows, version 1.10.7. Open the selected Sim’s job panel. The pay line shows the weekday and pay or **Off**. Hover there for the weekly schedule and pay per shift.
+
+Each lot follows its saved day counter. Day 1 is Monday. A shift belongs to the day it starts, even when the car arrives the night before. Promotions use the new rank’s schedule. Scheduled days off skip reminders, pickup, boarding and missed-work checks. The game still handles actual absences. Pay per shift stays the same, so fewer shifts mean less weekly income. School, services and other activities keep their usual schedules.
+
+The [schedule table](work_week.h) covers 20 adult careers with ten ranks each. Business, law enforcement, crime, medicine, military, politics, athletics, science, slacker and culinary follow the [Sims 2 career tables](https://snootysims.com/wiki/sims-2/sims-2-careers-list/?p=3881) by rank. The other ten use custom schedules. Digits run from 1 for Monday through 7 for Sunday. For example, 13467 means Monday, Wednesday, Thursday, Saturday and Sunday.
+
+Close the game and back up your neighborhood. Install [SimsModLoader](https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip) by placing its `winmm.dll` beside `Sims.exe`. Put `work_week_steam.dll` in `mods` and launch through Steam. To uninstall, close the game and remove only that plugin. The plugin adds no calendar files to your save.
+
+### Build and test Work Week
+
+With Zig 0.15.2 and a checkout of SimsModLoader, run the following in PowerShell.
+
+```powershell
+zig c++ -target x86-windows-gnu -O2 -shared -fno-exceptions -fno-rtti -I <SimsModLoader-include-directory> work_week.cpp -o work_week_steam.dll
+zig c++ -target x86-windows-gnu -O2 -fno-exceptions -fno-rtti test_work_week.cpp -o "$env:TEMP\test-work-week.exe"
+& "$env:TEMP\test-work-week.exe"
+```
+
+The calendar test covers every rank and every shift start hour. The preview also passed offline checks against the game’s expression dispatcher with simulated residents and UI controls. Live play and visual layout still need verification. Other mods that change carpool logic or add holidays may conflict.
 
 ## Family Friends
 
