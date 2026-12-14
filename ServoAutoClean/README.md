@@ -10,7 +10,7 @@ New and existing chambers start in Auto Mode unless it was already turned off. D
 
 ## Install
 
-Close the game. Copy both `RobotDock.iff` and `Robot.iff` to the game's `ExpansionPack` folder, next to `ExpansionPack.far`. Replace the previous version's loose files if you have it installed. Requires Livin' Large, included in The Sims Legacy Collection.
+Close the game. Copy both `RobotDock.iff` and `Robot.iff` to the game's `ExpansionPack` folder, next to `ExpansionPack.far`. Requires Livin' Large, included in The Sims Legacy Collection.
 
 To uninstall, remove those two loose files. The original game archive is unchanged.
 

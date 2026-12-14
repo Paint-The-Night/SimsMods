@@ -4,7 +4,7 @@ if (document.modelContext?.registerTool) {
       id: card.dataset.mod,
       name: card.querySelector("h2").textContent.trim(),
       description: card.querySelector(".mod-description").textContent.trim(),
-      installation: card.querySelector(".mod-installation").textContent.trim(),
+      installation: card.querySelector(".mod-installation").href,
       downloadUrl: card.querySelector("a[download]").href,
     };
   }
@@ -25,7 +25,7 @@ if (document.modelContext?.registerTool) {
     }),
     document.modelContext.registerTool({
       name: "get_mod",
-      description: "Get installation instructions and the ZIP link for one Sims 1 mod.",
+      description: "Get the installation guide and ZIP links for one Sims 1 mod.",
       inputSchema: {
         type: "object",
         properties: {

@@ -10,8 +10,6 @@ Get the [downloads and installation instructions](https://thesimsmods.garyperrig
 
 In a household, open **Options → Mod Settings → Family Friends → Friendship duration**. Use the arrows and click **OK** to save the choice for all neighborhoods. **Cancel** discards changes.
 
-Version 0.3 fixes a bug in 0.2 that let new friends lose points during a visit, sometimes dropping them below the friend threshold immediately after they became friends. To update from 0.2, close the game and replace only `mods/family_friends_steam.dll`. The setting carries over. The fix applies to future checks. Already lost friendships still need to be rebuilt.
-
 | Setting | Loss after six daily deductions | Loss after twelve shared-lot deductions |
 | --- | ---: | ---: |
 | Normal | 12 | 24 |
@@ -23,9 +21,9 @@ These examples start at 100 and measure each deduction separately. The game chec
 
 ### Install Family Friends
 
-Close The Sims Legacy Collection (Windows, Steam 1.10.7). If you need [SimsModLoader 1.4.8](https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip), copy only `winmm.dll` from that archive beside Sims.exe. Back up any existing `mods/mod_options_steam.dll` outside the game. Extract the Family Friends ZIP beside Sims.exe. It includes the friendship plugin and a customized build of [SimReMods’ Mod Options](https://github.com/SimReMods/SimsModLoader/tree/d384f1e8584cc912263a75cdcd715d1145e1d074/mods/mod_options) with a larger button and room for longer labels. Narrow panels use a compact button. Your existing duration choice carries over.
+Close The Sims Legacy Collection (Windows, Steam 1.10.7). If you need [SimsModLoader 1.4.8](https://github.com/SimReMods/SimsModLoader/releases/download/1.4.8/mod_options_steam.zip), copy only `winmm.dll` from that archive beside Sims.exe. Back up any existing `mods/mod_options_steam.dll` outside the game. Extract the Family Friends ZIP beside Sims.exe. It includes the friendship plugin and a customized build of [SimReMods’ Mod Options](https://github.com/SimReMods/SimsModLoader/tree/d384f1e8584cc912263a75cdcd715d1145e1d074/mods/mod_options) with a larger button and room for longer labels. Narrow panels use a compact button.
 
-To uninstall, close the game and remove `mods/family_friends_steam.dll`. Restore the previous Mod Options DLL if desired.
+To uninstall, close the game and remove `mods/family_friends_steam.dll`. Restore any Mod Options backup you made.
 
 ### Build and test Family Friends
 
